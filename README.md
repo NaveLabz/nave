@@ -1,48 +1,11 @@
-<h1>Nave Labz 🚀</h1> 
+# Nave Labz: navelabz.com.br
 
-<p>
-    <b>Source code of the official **Nave Labz** Landing Page.</b>
-</p>
+Site da Nave Labz em Astro estático, com a identidade da marca: zinco escuro, rosa `#f089d9`, Outfit e a logo NAVE. Os preços não aparecem no site.
 
-<h2 id="tech-stack">Tech Stack 💻</h2>
-
-[![My Skills](https://skillicons.dev/icons?i=nodejs,react,nextjs,ts,tailwind,vercel,git,github)](https://skillicons.dev)
-
-<h2 id="project-overview">Project Overview 📋</h2>
-
-### Getting Started
-
-#### 1. Install required dependencies with pnpm
-
-```bash
-pnpm install
-```
-
-#### 2. Running the development server
-
-```bash
-pnpm dev
-```
-
-<h2 id="contribute">Contribute 🚀</h2>
-
-If you want to contribute, clone this repo, create your work branch and get your hands dirty!
-
-```bash
-git clone https://github.com/navelabz/nave.git
-```
-
-```bash
-git checkout -b feature/NAME
-```
-
-At the end, open a Pull Request explaining the problem solved or feature made, if exists, append screenshot of visual modifications and wait for the review!
-
-### Documentations that might help
-
-[📝 How to create a Pull Request](https://www.atlassian.com/br/git/tutorials/making-a-pull-request) |
-[💾 Commit pattern](https://gist.github.com/joshbuchea/6f47e86d2510bce28f8e7f42ae84c716)
-
-<h2 id="license">License 📃 </h2>
-
-This project is under [MIT](./LICENSE) license
+- Conteúdo: `src/data/site.ts`. Páginas: início, uma por serviço (`/servicos/<slug>/`), créditos e 404.
+- SEO e GEO:
+  - título, descrição e canonical por página, mais Open Graph;
+  - JSON-LD com ProfessionalService, WebSite, FAQPage, Service e BreadcrumbList;
+  - sitemap e `robots.txt` liberando buscadores e IAs;
+  - `/llms.txt`, gerado a partir dos mesmos dados das páginas.
+- Para rodar localmente: `npm ci && npm run dev`. A Vercel publica a cada push na `main` (veja o `vercel.json`).

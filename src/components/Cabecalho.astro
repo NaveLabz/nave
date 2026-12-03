@@ -1,0 +1,40 @@
+---
+import Logo from "./Logo.astro";
+import { SITE, SERVICOS } from "../data/site";
+const { caminho } = Astro.props as { caminho: string };
+const base = caminho === "/" ? "" : "/";
+const links = [
+  { href: `${base}#servicos`, t: "Serviços" },
+  { href: `${base}#projetos`, t: "Projetos" },
+  { href: `${base}#modelos`, t: "Modelos" },
+  { href: `${base}#como-funciona`, t: "Como funciona" },
+  { href: `${base}#duvidas`, t: "Dúvidas" },
+];
+---
+<header class="topo">
+  <div class="topo-in">
+    <a class="topo-marca" href="/" aria-label="Nave Labz, página inicial"><Logo titulo="Nave Labz" /></a>
+    <nav class="topo-nav" aria-label="Principal">
+      {links.map((l) => <a href={l.href}>{l.t}</a>)}
+    </nav>
+    <a class="botao botao-claro topo-cta" href={SITE.contato} rel="noopener" target="_blank">Pedir orçamento</a>
+    <details class="menu">
+      <summary aria-label="Abrir menu"><span></span><span></span></summary>
+      <div class="menu-painel">
+        {links.map((l) => <a href={l.href}>{l.t}</a>)}
+        <p class="menu-rot">Cada serviço</p>
+        {SERVICOS.map((s) => <a href={`/servicos/${s.slug}/`}>{s.nome}</a>)}
+        <a class="botao botao-claro" href={SITE.contato} rel="noopener" target="_blank">Pedir orçamento no Instagram</a>
+      </div>
+    </details>
+  </div>
+</header>
+<script>
+  // fecha o menu do celular quando um link é tocado
+  const menu = document.querySelector<HTMLDetailsElement>(".menu");
+  const fechar = () => menu?.removeAttribute("open");
+  document.querySelectorAll<HTMLAnchorElement>(".menu-painel a").forEach((a) => a.addEventListener("click", fechar));
+  // Esc e toque fora também fecham
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu?.open) { fechar(); menu.querySelector("summary")?.focus(); } });
+  document.addEventListener("click", (e) => { if (menu?.open && !menu.contains(e.target as Node)) fechar(); });
+</script>

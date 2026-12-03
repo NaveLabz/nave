@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import creditos from "../data/creditos.json";
+import { MODELOS } from "../data/site";
+const ramo: Record<string, string> = { sabor: MODELOS[0].ramo, sorriso: MODELOS[1].ramo, navalha: MODELOS[2].ramo, bela: MODELOS[3].ramo, forca: MODELOS[4].ramo, patas: MODELOS[5].ramo, oficina: MODELOS[6].ramo, lex: MODELOS[7].ramo, vitrine: MODELOS[8].ramo, lar: MODELOS[9].ramo };
+---
+<Base titulo="Créditos das fotos | Nave Labz" descricao="Autoria e licença das fotos usadas nos modelos de exemplo da Nave Labz." caminho="/creditos/" semIndice>
+  <section class="secao secao-texto">
+    <h1 class="h2">Créditos das fotos</h1>
+    <p class="lead">As telas de exemplo dos modelos usam fotos de licença livre do Wikimedia Commons. Os nomes de negócio e os números dessas telas são fictícios.</p>
+    <ul class="creditos">
+      {creditos.map((c) => (
+        <li><strong>{ramo[c.modelo]}</strong>: “{c.titulo}”, por {c.autor}, licença {c.licenca}. <a class="link" href={c.pagina} rel="noopener" target="_blank">Ver no Wikimedia Commons</a></li>
+      ))}
+    </ul>
+  </section>
+</Base>

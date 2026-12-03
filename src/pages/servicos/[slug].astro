@@ -1,0 +1,112 @@
+---
+import { Picture } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Duvidas from "../../components/Duvidas.astro";
+import Chamada from "../../components/Chamada.astro";
+import Seta from "../../components/Seta.astro";
+import { SITE, SERVICOS, MODELOS, type Servico } from "../../data/site";
+
+export function getStaticPaths() {
+  return SERVICOS.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Servico };
+const caminho = `/servicos/${s.slug}/`;
+const doServico = MODELOS.filter((m) => m.servico === s.slug);
+const capa = doServico[0];
+const modelos = doServico.slice(1, 5);
+const outros = SERVICOS.filter((x) => x.slug !== s.slug);
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${SITE.url}${caminho}#servico`,
+    name: s.titulo,
+    serviceType: s.nome,
+    description: s.descricao,
+    url: `${SITE.url}${caminho}`,
+    provider: { "@id": `${SITE.url}/#organizacao` },
+    areaServed: SITE.regiao.map((c) => ({ "@type": "City", name: `${c}, ${SITE.uf}` })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: `${SITE.url}/` },
+      { "@type": "ListItem", position: 2, name: s.nome, item: `${SITE.url}${caminho}` },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: s.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+<Base titulo={s.tituloSeo} descricao={s.meta} caminho={caminho} jsonld={jsonld}>
+  <section class="heroi heroi-servico" aria-labelledby="s-t">
+    <div class="ceu" aria-hidden="true"></div>
+    <div class={capa ? "heroi-in heroi-in-capa" : "heroi-in heroi-in-1"}>
+      <div class="heroi-txt">
+      <nav class="migalhas" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">{s.nome}</span></nav>
+      <h1 id="s-t" class="h1 h1-servico">{s.titulo}</h1>
+      <p class="lead heroi-lead">{s.descricao}</p>
+      <div class="acoes">
+        <a class="botao botao-rosa" href={SITE.contato} rel="noopener" target="_blank">Pedir orçamento <Seta /></a>
+        <span class="selo-prazo">Pronto em {s.prazo}</span>
+      </div>
+      </div>
+      {capa && (
+        <figure class="heroi-capa">
+          <span class="modelo-tela"><Picture src={capa.img} formats={["avif", "webp"]} fallbackFormat="webp" widths={[260, 390, 520]} sizes="260px" alt={`Modelo de site para ${capa.ramo.toLowerCase()}, com dados de exemplo`} loading="eager" /></span>
+          <figcaption>Modelo para {capa.ramo.toLowerCase()}, com dados de exemplo</figcaption>
+        </figure>
+      )}
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="para-t">
+    <div class="duas-colunas">
+      <div>
+        <h2 id="para-t" class="h2 h2-menor">Para quem é</h2>
+        <ul class="marcados">{s.para.map((p) => <li>{p}</li>)}</ul>
+      </div>
+      <div class="caixa">
+        <h2 class="h2 h2-menor">O que inclui</h2>
+        <ul class="marcados marcados-rosa">{s.inclui.map((p) => <li>{p}</li>)}</ul>
+        <p class="caixa-pe">Prazo: <strong>{s.prazo}</strong> depois que você aprova a proposta.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="det-t">
+    <h2 id="det-t" class="h2 h2-menor">Como a gente faz</h2>
+    <ul class="detalhes">{s.detalhes.map((d) => <li><h3 class="h3">{d.t}</h3><p>{d.d}</p></li>)}</ul>
+  </section>
+
+  {modelos.length > 0 && (
+    <section class="secao" aria-labelledby="mod-t">
+      <div class="cab">
+        <h2 id="mod-t" class="h2 h2-menor">Modelos que combinam</h2>
+        <p class="lead">Com nomes e números de exemplo. O seu fica com os dados, as fotos e as cores do seu negócio.</p>
+      </div>
+      <ul class="modelos modelos-fixos" role="list">
+        {modelos.map((m) => (
+          <li class="modelo"><span class="modelo-tela"><Picture src={m.img} formats={["avif", "webp"]} fallbackFormat="webp" widths={[240, 390]} sizes="220px" alt={`Modelo de site para ${m.ramo.toLowerCase()}, com dados de exemplo`} loading="lazy" /></span><span class="modelo-ramo">{m.ramo}</span></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <Duvidas itens={s.faq} titulo={`Dúvidas sobre ${s.nome.toLowerCase()}`} id="duvidas" />
+
+  <section class="secao" aria-labelledby="outros-t">
+    <h2 id="outros-t" class="h2 h2-menor">Outros serviços</h2>
+    <ul class="servicos servicos-3">
+      {outros.map((o) => (
+        <li><a class="servico" href={`/servicos/${o.slug}/`}><span class="servico-prazo">Pronto em {o.prazo}</span><h3 class="h3">{o.nome}</h3><p>{o.curto}</p><span class="servico-mais">Saiba mais <Seta /></span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <Chamada />
+</Base>

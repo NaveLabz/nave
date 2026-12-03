@@ -1,0 +1,184 @@
+---
+import { Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Duvidas from "../components/Duvidas.astro";
+import Chamada from "../components/Chamada.astro";
+import Seta from "../components/Seta.astro";
+import { SITE, SERVICOS, PROJETOS, DEPOIMENTOS, MODELOS, PASSOS, INCLUSO, FAQ } from "../data/site";
+import destaqueCel from "../assets/projetos/castanhalon-celular.png";
+
+const [destaque, ...outros] = PROJETOS;
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  }
+];
+---
+<Base
+  titulo="Criação de sites em Castanhal (PA) | Nave Labz"
+  descricao="Sites, landing pages, cardápios digitais com pedido pelo WhatsApp e sistemas para negócios de Castanhal e região. Domínio e hospedagem no 1º ano inclusos."
+  caminho="/"
+  jsonld={jsonld}
+>
+  <section class="heroi" aria-labelledby="heroi-t">
+    <div class="ceu" aria-hidden="true"></div>
+    <div class="heroi-in">
+      <div class="heroi-txt">
+        <p class="heroi-local">Criação de sites em {SITE.cidade}, {SITE.uf}</p>
+        <h1 id="heroi-t" class="h1">Seu negócio no Google, com o cliente a <span class="rosa">um toque do WhatsApp</span>.</h1>
+        <p class="lead heroi-lead">
+          A Nave Labz cria sites, cardápios digitais e sistemas para negócios de {SITE.cidade} e região. Você vê uma prévia com os dados
+          do seu negócio antes de fechar.
+        </p>
+        <div class="acoes">
+          <a class="botao botao-rosa" href={SITE.contato} rel="noopener" target="_blank">Pedir orçamento <Seta /></a>
+          <a class="botao botao-contorno" href="#projetos">Ver projetos</a>
+        </div>
+        <ul class="fatos">
+          <li><strong>3 dias úteis</strong><span>para uma landing page ficar pronta</span></li>
+          <li><strong>Domínio .com.br</strong><span>e hospedagem do 1º ano no site</span></li>
+          <li><strong>Prévia antes</strong><span>com os dados do seu negócio, antes de fechar</span></li>
+        </ul>
+      </div>
+      <div class="heroi-telas" aria-hidden="true">
+        <div class="tela tela-pc">
+          <span class="tela-barra"><i></i><i></i><i></i></span>
+          <Picture src={destaque.img} formats={["avif", "webp"]} fallbackFormat="webp" widths={[640, 960, 1280]} sizes="(max-width: 900px) 90vw, 560px" alt="" loading="eager" fetchpriority="high" />
+        </div>
+        <div class="tela tela-cel">
+          <Picture src={destaqueCel} formats={["avif", "webp"]} fallbackFormat="webp" widths={[240, 390]} sizes="200px" alt="" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="servicos" aria-labelledby="servicos-t">
+    <div class="cab">
+      <h2 id="servicos-t" class="h2">O que a gente faz</h2>
+      <p class="lead">Quatro formas de colocar o seu negócio na internet, todas feitas para o celular e com o botão do WhatsApp.</p>
+    </div>
+    <ul class="servicos">
+      {SERVICOS.map((s) => (
+        <li>
+          <a class="servico" href={`/servicos/${s.slug}/`}>
+            <span class="servico-prazo">Pronto em {s.prazo}</span>
+            <h3 class="h3">{s.nome}</h3>
+            <p>{s.curto}</p>
+            <span class="servico-mais">Saiba mais <Seta /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="secao" id="modelos" aria-labelledby="modelos-t">
+    <div class="cab">
+      <h2 id="modelos-t" class="h2">Um jeito para cada ramo</h2>
+      <p class="lead">
+        Alguns dos modelos que a gente adapta para cada negócio. Estes usam nomes e números de exemplo; o seu fica com os dados, as fotos e as cores
+        do seu negócio.
+      </p>
+    </div>
+    <ul class="modelos" role="list">
+      {MODELOS.map((m) => (
+        <li class="modelo">
+          <a href={`/servicos/${m.servico}/`} aria-label={`${m.ramo}: ver o serviço`}>
+            <span class="modelo-tela">
+              <Picture src={m.img} formats={["avif", "webp"]} fallbackFormat="webp" widths={[240, 390]} sizes="220px" alt={`Modelo de site para ${m.ramo.toLowerCase()}, com dados de exemplo`} loading="lazy" />
+            </span>
+            <span class="modelo-ramo">{m.ramo}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="secao" id="projetos" aria-labelledby="projetos-t">
+    <div class="cab">
+      <h2 id="projetos-t" class="h2">Projetos entregues</h2>
+      <p class="lead">Sistemas e sites que a Nave Labz criou para clientes, e uma ferramenta própria.</p>
+    </div>
+    <div class="projetos">
+      {[destaque, ...outros].map((p, i) => (
+        <article class={`projeto ${i === 0 ? "projeto-grande" : ""}`}>
+          <div class="tela">
+            <span class="tela-barra"><i></i><i></i><i></i></span>
+            <Picture src={p.img} formats={["avif", "webp"]} fallbackFormat="webp" widths={[480, 800, 1200]} sizes={i === 0 ? "(max-width: 900px) 92vw, 760px" : "(max-width: 900px) 92vw, 380px"} alt={`Página inicial do site ${p.nome}`} loading="lazy" />
+          </div>
+          <div class="projeto-txt">
+            <p class="projeto-ramo">{p.ramo}</p>
+            <h3 class="h3">{p.nome}</h3>
+            <p>{p.descricao}</p>
+            {p.url ? <a class="link" href={p.url} rel="noopener" target="_blank">Visitar o site <Seta /></a> : <p class="projeto-nota">{p.nota}</p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="secao" id="como-funciona" aria-labelledby="como-t">
+    <div class="cab">
+      <h2 id="como-t" class="h2">Como funciona</h2>
+      <p class="lead">Da primeira mensagem ao site no ar, sem você precisar entender nada de tecnologia.</p>
+    </div>
+    <ol class="passos">
+      {PASSOS.map((p, i) => (
+        <li class="passo">
+          <span class="passo-n" aria-hidden="true">{i + 1}</span>
+          <h3 class="h3">{p.t}</h3>
+          <p>{p.d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="secao" aria-labelledby="incluso-t">
+    <div class="incluso">
+      <div class="cab cab-coluna">
+        <h2 id="incluso-t" class="h2">Já vem no pacote</h2>
+        <p class="lead">O que a landing page, o cardápio digital e o site institucional já trazem.</p>
+      </div>
+      <ul class="incluso-lista">
+        {INCLUSO.map((i) => <li><h3>{i.t}</h3><p>{i.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="dep-t">
+    <div class="cab">
+      <h2 id="dep-t" class="h2">Quem já trabalhou com a gente</h2>
+    </div>
+    <ul class="depoimentos">
+      {DEPOIMENTOS.map((d) => (
+        <li>
+          <figure class="depoimento">
+            <blockquote><p>{d.texto}</p></blockquote>
+            <figcaption>
+              <Picture src={d.foto} formats={["avif", "webp"]} fallbackFormat="webp" widths={[96]} sizes="48px" alt="" loading="lazy" />
+              <span><strong>{d.autor}</strong><span>{d.cargo}</span></span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="secao" aria-labelledby="quem-t">
+    <div class="quem">
+      <h2 id="quem-t" class="h2">Feito em {SITE.cidade}</h2>
+      <p class="lead">
+        A Nave Labz é de {SITE.cidade}, no {SITE.estado}, e foi criada por {SITE.fundadores[0].nome} e {SITE.fundadores[1].nome}. A gente atende negócios
+        da cidade e da região, como {SITE.regiao.slice(1, -1).join(", ")} e {SITE.regiao.at(-1)}, e também clientes de outras cidades,
+        tudo pelo Instagram e pelo WhatsApp.
+      </p>
+      <ul class="quem-links">
+        {SITE.fundadores.map((f) => <li><a class="link" href={f.linkedin} rel="noopener" target="_blank">{f.nome} no LinkedIn</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Duvidas itens={FAQ} />
+  <Chamada />
+</Base>
