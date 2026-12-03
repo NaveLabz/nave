@@ -1,0 +1,21 @@
+---
+// perguntas em <details>: abrem sem JavaScript e o texto da resposta fica no HTML para buscadores e IAs
+interface Props { itens: { q: string; a: string }[]; titulo?: string; id?: string }
+const { itens, titulo = "Perguntas frequentes", id = "duvidas" } = Astro.props;
+---
+<section class="secao" id={id} aria-labelledby={`${id}-t`}>
+  <div class="duvidas">
+    <div class="duvidas-cab">
+      <h2 id={`${id}-t`} class="h2">{titulo}</h2>
+      <p class="lead">Não achou a sua? Manda no Instagram que a gente responde.</p>
+    </div>
+    <div class="duvidas-lista">
+      {itens.map((i, n) => (
+        <details class="duvida" open={n === 0}>
+          <summary><h3>{i.q}</h3><span class="mais" aria-hidden="true"></span></summary>
+          <p>{i.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

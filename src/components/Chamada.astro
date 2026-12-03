@@ -1,0 +1,16 @@
+---
+import Seta from "./Seta.astro";
+import { SITE } from "../data/site";
+interface Props { titulo?: string; texto?: string }
+const { titulo = "Vamos colocar o seu negócio no ar?", texto = "Conta pra gente o que o seu negócio faz. A resposta vem com prazo, o que está incluso e uma ideia de como o seu site pode ficar." } = Astro.props;
+---
+<section class="secao">
+  <div class="chamada">
+    <h2 class="h2">{titulo}</h2>
+    <p class="lead">{texto}</p>
+    <div class="acoes">
+      <a class="botao botao-rosa" href={SITE.contato} rel="noopener" target="_blank">Pedir orçamento no Instagram <Seta /></a>
+      <a class="link" href={SITE.instagram} rel="noopener" target="_blank">Ver o {SITE.instagramUsuario}</a>
+    </div>
+  </div>
+</section>
