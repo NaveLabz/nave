@@ -1,8 +1,10 @@
 // llms.txt: resumo do site em texto simples para assistentes de IA (https://llmstxt.org). Sai dos mesmos dados das páginas.
 import type { APIRoute } from "astro";
 import { SITE, SERVICOS, PROJETOS, PASSOS, FAQ } from "../data/site";
+import { artigos } from "../data/blog";
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const blog = await artigos();
   const u = SITE.url;
   const linhas = [
     `# ${SITE.nome}`,
@@ -35,9 +37,14 @@ export const GET: APIRoute = () => {
     "## Perguntas frequentes",
     "",
     ...FAQ.flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
+    "## Blog",
+    "",
+    ...blog.map((a) => `- [${a.data.titulo}](${u}/blog/${a.id}/): ${a.data.descricao}`),
+    "",
     "## Páginas",
     "",
     `- [Início](${u}/)`,
+    `- [Blog](${u}/blog/) (RSS: ${u}/blog/rss.xml)`,
     ...SERVICOS.map((s) => `- [${s.nome}](${u}/servicos/${s.slug}/)`),
     "",
   ];

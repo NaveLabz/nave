@@ -1,0 +1,60 @@
+---
+import Base from "../../layouts/Base.astro";
+import Chamada from "../../components/Chamada.astro";
+import Seta from "../../components/Seta.astro";
+import { SITE } from "../../data/site";
+import { artigos, dataBr, leitura } from "../../data/blog";
+
+const lista = await artigos();
+const caminho = "/blog/";
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${SITE.url}${caminho}#blog`,
+    name: "Blog da Nave Labz",
+    description: "Guias práticos para negócios de Castanhal e região aparecerem no Google, venderem pelo WhatsApp e terem um site que funciona.",
+    url: `${SITE.url}${caminho}`,
+    inLanguage: "pt-BR",
+    publisher: { "@id": `${SITE.url}/#organizacao` },
+    blogPost: lista.map((a) => ({ "@type": "BlogPosting", headline: a.data.titulo, url: `${SITE.url}/blog/${a.id}/`, datePublished: a.data.publicado.toISOString().slice(0, 10) })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: `${SITE.url}/` },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE.url}${caminho}` },
+    ],
+  },
+];
+---
+<Base titulo="Blog da Nave Labz | Google, WhatsApp e sites para negócios de Castanhal" descricao="Guias práticos para negócios de Castanhal e região aparecerem no Google, venderem pelo WhatsApp e terem um site que traz cliente." caminho={caminho} jsonld={jsonld}>
+  <section class="heroi heroi-servico" aria-labelledby="b-t">
+    <div class="ceu" aria-hidden="true"></div>
+    <div class="heroi-in heroi-in-1">
+      <div class="heroi-txt">
+        <nav class="migalhas" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span></nav>
+        <h1 id="b-t" class="h1 h1-servico">Guias para o seu negócio ser <span class="rosa">encontrado</span>.</h1>
+        <p class="lead heroi-lead">Como aparecer no Google, vender pelo WhatsApp e ter um site que traz cliente. Escrito para quem tem negócio em {SITE.cidade} e região, sem jargão.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-label="Artigos">
+    <ul class="blog-lista">
+      {lista.map((a) => (
+        <li>
+          <a class="blog-item" href={`/blog/${a.id}/`}>
+            <span class="blog-meta">{a.data.tema} · {dataBr(a.data.publicado)} · {leitura(a.body ?? "")} min de leitura</span>
+            <span class="h3 blog-titulo">{a.data.titulo}</span>
+            <span class="blog-desc">{a.data.descricao}</span>
+            <span class="blog-ler">Ler o artigo <Seta /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <Chamada />
+</Base>
