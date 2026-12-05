@@ -1,0 +1,38 @@
+---
+// PostHog (medição de visitas e cliques no WhatsApp). Nada disso pode pesar na abertura da página:
+// a biblioteca só é baixada na primeira interação ou quando o navegador fica ocioso depois do load.
+// Passa pelo proxy /ingest do próprio domínio (vercel.json), que bloqueador de anúncio não corta.
+// A chave do projeto é pública por natureza (o PostHog chama de "safe to use in public apps").
+const chave = "phc_xVCbm3ELYje8QxLax3RWcXj3AMdvizjeZz4ooLKHDT4P";
+const host = import.meta.env.PUBLIC_POSTHOG_HOST || "/ingest";
+---
+<script is:inline define:vars={{ chave, host }}>
+(function () {
+  var fila = [], pronto = false, pedido = false;
+  window.nave = function (evento, props) { pronto ? window.posthog.capture(evento, props) : fila.push([evento, props]); carregar(); };
+  function carregar() {
+    if (pedido) return; pedido = true;
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    window.posthog.init(chave, {
+      api_host: host, ui_host: "https://us.posthog.com",
+      person_profiles: "identified_only", persistence: "localStorage",
+      disable_session_recording: true, capture_pageleave: true,
+    });
+    pronto = true;
+    fila.forEach(function (f) { window.posthog.capture(f[0], f[1]); }); fila = [];
+  }
+  // cliques que importam: WhatsApp e Instagram (o resto vem do autocapture)
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+    var h = a.getAttribute("href"), secao = a.closest("section,header,footer");
+    var onde = secao ? (secao.getAttribute("aria-labelledby") || secao.tagName.toLowerCase()) : "pagina";
+    if (h.indexOf("wa.me/") > -1) window.nave("whatsapp_click", { onde: onde, texto: a.textContent.trim().slice(0, 60) });
+    else if (h.indexOf("instagram.com") > -1 || h.indexOf("ig.me") > -1) window.nave("instagram_click", { onde: onde });
+  }, { capture: true, passive: true });
+  ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (t) { addEventListener(t, carregar, { once: true, passive: true }); });
+  addEventListener("load", function () {
+    var ocioso = window.requestIdleCallback || function (f) { setTimeout(f, 1); };
+    setTimeout(function () { ocioso(carregar, { timeout: 2000 }); }, 3500);
+  });
+})();
+</script>

@@ -27,15 +27,18 @@ export const SITE = {
   estado: "Pará",
   instagram: "https://www.instagram.com/navelabz/",
   instagramUsuario: "@navelabz",
-  // abre a conversa direto no Direct do Instagram, que é o canal de orçamento da Nave
-  contato: "https://ig.me/m/navelabz",
+  // WhatsApp da Nave (o mesmo que atende os clientes); o botão abre a conversa com a mensagem pronta
+  whatsapp: "559192380153",
+  contato: "https://wa.me/559192380153?text=" + encodeURIComponent("Olá! Vim pelo site da Nave Labz e quero um orçamento."),
+  // o Direct do Instagram continua como segundo canal
+  instagramContato: "https://ig.me/m/navelabz",
   fundadores: [
     { nome: "Aridan Pantoja", linkedin: "https://www.linkedin.com/in/aridanpantoja/" },
     { nome: "Karol Wojtyla", linkedin: "https://www.linkedin.com/in/karolwojtyla/" },
   ],
   regiao: ["Castanhal", "Santa Izabel do Pará", "Inhangapi", "São Francisco do Pará", "Igarapé-Açu", "Santa Maria do Pará"],
   descricao:
-    "A Nave Labz é um estúdio de Castanhal (PA) que cria sites, landing pages, cardápios digitais com pedido pelo WhatsApp e sistemas simples para negócios locais.",
+    "A Nave Labz é um estúdio de desenvolvimento de sites de Castanhal (PA) que cria sites, landing pages, cardápios digitais com pedido pelo WhatsApp e sistemas simples para negócios locais.",
 };
 
 export type Servico = {
@@ -167,7 +170,7 @@ export const MODELOS: { ramo: string; img: ImageMetadata; servico: string }[] = 
 ];
 
 export const PASSOS = [
-  { t: "Conversa", d: "Você conta pelo Instagram o que o seu negócio faz e o que precisa. A gente responde com uma proposta clara, com prazo e o que está incluso." },
+  { t: "Conversa", d: "Você conta pelo WhatsApp o que o seu negócio faz e o que precisa. A gente responde com uma proposta clara, com prazo e o que está incluso." },
   { t: "Prévia", d: "A gente monta uma prévia do site com as informações reais do seu negócio. Você vê como fica antes de fechar." },
   { t: "Ajustes", d: "Você pede as mudanças no texto, nas fotos e nas cores antes de publicar. Na landing page são até 2 rodadas; nos outros serviços, o que está incluso fica escrito na proposta." },
   { t: "No ar", d: "Registramos o domínio, publicamos o site e deixamos o link pronto para o Instagram, o Google Maps e o cartão." },
@@ -184,11 +187,13 @@ export const INCLUSO = [
 
 export const FAQ = [
   { q: "Quanto tempo leva para criar um site?", a: "Depende do tipo: uma landing page fica pronta em 3 dias úteis, um cardápio digital em 5, um site institucional em 10 e uma loja virtual ou sistema em cerca de 25 dias úteis depois do escopo aprovado." },
-  { q: "Quanto custa um site?", a: "Depende do que o seu negócio precisa. Manda uma mensagem no Instagram contando o que você faz e a gente responde com uma proposta com valor, prazo e o que está incluso." },
+  { q: "Quanto custa um site?", a: "Depende do que o seu negócio precisa. Manda uma mensagem no WhatsApp contando o que você faz e a gente responde com uma proposta com valor, prazo e o que está incluso." },
   { q: "Como funciona o pagamento?", a: "Pelo Pix: metade para começar e a outra metade na entrega. O valor e o parcelamento ficam escritos na proposta." },
   { q: "Preciso ter domínio e hospedagem antes de contratar?", a: "Não. Na landing page, no cardápio digital e no site institucional, o domínio .com.br e a hospedagem do primeiro ano já vêm inclusos e a gente cuida do registro e da configuração. Na loja virtual e nos sistemas, isso entra no escopo escrito." },
   { q: "Posso pedir mudanças no design?", a: "Pode. Antes de publicar você pede ajustes no texto, nas fotos e nas cores para o site ficar do jeito que você imaginou. Na landing page são até 2 rodadas; nos outros serviços, o número de rodadas fica escrito na proposta." },
   { q: "Vocês dão suporte depois da entrega?", a: "Sim. Depois da entrega a gente continua cuidando do site: hospedagem, domínio, certificado de segurança e pequenas alterações de conteúdo pelo plano de manutenção." },
-  { q: "Vocês atendem fora de Castanhal?", a: "Sim. A Nave Labz é de Castanhal e atende negócios de toda a região, como Santa Izabel do Pará, Inhangapi, São Francisco do Pará, Igarapé-Açu e Santa Maria do Pará, e também clientes de outras cidades, tudo pelo Instagram e pelo WhatsApp." },
+  { q: "Vocês atendem fora de Castanhal?", a: "Sim. A Nave Labz é de Castanhal e atende negócios de toda a região, como Santa Izabel do Pará, Inhangapi, São Francisco do Pará, Igarapé-Açu e Santa Maria do Pará, e também clientes de outras cidades, tudo pelo WhatsApp e pelo Instagram." },
+  { q: "Quem faz sites em Castanhal?", a: "A Nave Labz é um estúdio de desenvolvimento de sites de Castanhal, no Pará. Faz landing pages, sites institucionais, cardápios digitais com pedido pelo WhatsApp, lojas virtuais e sistemas para negócios locais, e mostra uma prévia com os dados do seu negócio antes de fechar." },
+  { q: "A Nave Labz faz sites para outras cidades do Pará?", a: "Faz. A Nave Labz é de Castanhal e atende negócios de todo o Pará e de outros estados a distância: a conversa, a prévia, os ajustes e a entrega são feitos pelo WhatsApp, sem precisar de reunião presencial." },
   { q: "Meu site vai aparecer no Google?", a: "O site sai preparado para o Google: título e descrição de cada página, mapa do site, dados estruturados com nome, endereço e horário, e carregamento rápido. A posição na busca depende também da concorrência e do perfil do negócio no Google, que a gente ajuda a ligar ao site." },
 ];

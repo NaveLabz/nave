@@ -171,7 +171,7 @@ const jsonld = [
       <p class="lead">
         A Nave Labz é de {SITE.cidade}, no {SITE.estado}, e foi criada por {SITE.fundadores[0].nome} e {SITE.fundadores[1].nome}. A gente atende negócios
         da cidade e da região, como {SITE.regiao.slice(1, -1).join(", ")} e {SITE.regiao.at(-1)}, e também clientes de outras cidades,
-        tudo pelo Instagram e pelo WhatsApp.
+        tudo pelo WhatsApp e pelo Instagram.
       </p>
       <ul class="quem-links">
         {SITE.fundadores.map((f) => <li><a class="link" href={f.linkedin} rel="noopener" target="_blank">{f.nome} no LinkedIn</a></li>)}
