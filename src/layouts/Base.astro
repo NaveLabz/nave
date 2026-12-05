@@ -3,6 +3,7 @@ import "@fontsource-variable/outfit";
 import "../styles/global.css";
 import Cabecalho from "../components/Cabecalho.astro";
 import Rodape from "../components/Rodape.astro";
+import Medicao from "../components/Medicao.astro";
 import { SITE, SERVICOS } from "../data/site";
 import fonteOutfit from "@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url";
 
@@ -33,16 +34,16 @@ const organizacao = {
   description: SITE.descricao,
   slogan: "Sites para negócios de Castanhal e região",
   address: { "@type": "PostalAddress", addressLocality: SITE.cidade, addressRegion: SITE.uf, addressCountry: "BR" },
-  areaServed: SITE.regiao.map((c) => ({ "@type": "City", name: `${c}, ${SITE.uf}` })),
+  areaServed: [...SITE.regiao.map((c) => ({ "@type": "City", name: `${c}, ${SITE.uf}` })), { "@type": "State", name: SITE.estado }],
   founder: SITE.fundadores.map((f) => ({ "@type": "Person", name: f.nome, sameAs: [f.linkedin] })),
-  sameAs: [SITE.instagram],
+  sameAs: [SITE.instagram, `https://wa.me/${SITE.whatsapp}`],
   contactPoint: { "@type": "ContactPoint", contactType: "sales", url: SITE.contato, availableLanguage: "pt-BR", areaServed: "BR" },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Serviços da Nave Labz",
     itemListElement: SERVICOS.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.titulo, url: `${SITE.url}/servicos/${s.slug}/` } })),
   },
-  knowsAbout: ["criação de sites", "landing page", "cardápio digital", "catálogo com pedido pelo WhatsApp", "site institucional", "loja virtual", "sistemas de agendamento", "SEO local"],
+  knowsAbout: ["desenvolvimento de sites", "criação de sites", "desenvolvimento web", "landing page", "cardápio digital", "catálogo com pedido pelo WhatsApp", "site institucional", "loja virtual", "sistemas de agendamento", "SEO local"],
 };
 const site = {
   "@context": "https://schema.org",
@@ -98,5 +99,6 @@ const blocos = [organizacao, site, ...jsonld];
       <slot />
     </main>
     <Rodape />
+    {!previa && !semIndice && <Medicao />}
   </body>
 </html>
